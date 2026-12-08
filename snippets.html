@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Snippets | SEVEN Hub</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23FFFFFF' stroke='%230F0F0F' stroke-width='8'/><text y='.85em' x='25' font-size='90' font-weight='bold' fill='%230F0F0F'>7</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4F4F0; --ink: #0F0F0F; --accent: #FF4D00; --accent-blue: #0000FF;
+    --border: 2px solid var(--ink); --shadow: 6px 6px 0px var(--ink);
+    --font-display: 'Space Grotesk', sans-serif; --font-mono: 'IBM Plex Mono', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-mono); line-height: 1.7; }
+  
+  /* ---------- NAVBAR ---------- */
+  header { background: var(--bg); border-bottom: 4px solid var(--ink); padding: 1rem 2rem; position: sticky; top: 0; z-index: 100; }
+  .nav-inner { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+  .back-btn { font-weight: 600; padding: 8px 16px; border: var(--border); background: #fff; box-shadow: 3px 3px 0 var(--ink); text-transform: uppercase; text-decoration: none; color: var(--ink); }
+  .back-btn:hover { background: var(--ink); color: #fff; transform: translate(3px, 3px); box-shadow: 0 0 0; }
+
+  /* ---------- CONTENT ---------- */
+  .container { max-width: 900px; margin: 4rem auto; padding: 0 2rem; }
+  h1 { font-family: var(--font-display); font-size: 3rem; text-transform: uppercase; margin-bottom: 1rem; }
+  .subtitle { color: #555; margin-bottom: 3rem; font-size: 1.1rem; }
+
+  .snippet-card { border: var(--border); background: #fff; box-shadow: var(--shadow); margin-bottom: 3rem; overflow: hidden; }
+  .snippet-header { background: var(--ink); color: var(--bg); padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+  .snippet-header h2 { font-family: var(--font-display); font-size: 1.3rem; color: var(--accent); }
+  .snippet-body { padding: 1.5rem; }
+  .snippet-body p { margin-bottom: 1rem; color: #444; }
+  
+  /* Code Block Styles */
+  .code-wrapper { position: relative; margin-top: 1rem; }
+  pre { background: #1a1a1a; color: #00ffcc; padding: 1.5rem; border-radius: 6px; overflow-x: auto; font-size: 0.9rem; line-height: 1.6; border: 2px solid #333; }
+  code { font-family: var(--font-mono); }
+  
+  .copy-btn {
+    position: absolute; top: 10px; right: 10px;
+    background: var(--bg); color: var(--ink); border: var(--border);
+    padding: 4px 12px; font-family: var(--font-mono); font-size: 0.75rem;
+    font-weight: bold; cursor: pointer; text-transform: uppercase; transition: all 0.2s;
+  }
+  .copy-btn:hover { background: var(--ink); color: #fff; }
+  .copy-btn.copied { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  @media (max-width: 600px) { h1 { font-size: 2rem; } .snippet-header { flex-direction: column; align-items: flex-start; gap: 5px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <a href="index.html" class="back-btn">← Return to Hub</a>
+    <div style="font-family: var(--font-display); font-weight: bold;">PY_SNIPPETS</div>
+  </div>
+</header>
+
+<div class="container">
+  <h1>Python Snippets</h1>
+  <p class="subtitle">Copy-paste ready scripts for common automation tasks. No fluff, just code.</p>
+
+  <!-- Snippet 1: File Renamer -->
+  <div class="snippet-card">
+    <div class="snippet-header">
+      <h2>1. Bulk File Renamer</h2>
+    </div>
+    <div class="snippet-body">
+      <p>This script renames all files in a folder by adding a prefix (e.g., changing "image1.jpg" to "new_image1.jpg"). Useful for organizing downloads.</p>
+      <div class="code-wrapper">
+        <button class="copy-btn" onclick="copySnippet(this)">Copy</button>
+        <pre><code>import os
+
+def bulk_rename(folder_path, prefix):
+    for count, filename in enumerate(os.listdir(folder_path)):
+        # Skip folders
+        if os.path.isdir(os.path.join(folder_path, filename)):
+            continue
+            
+        # Get file extension
+        ext = os.path.splitext(filename)[1]
+        
+        # New filename format: prefix_1.ext
+        new_name = f"{prefix}_{count + 1}{ext}"
+        
+        # Rename
+        src = os.path.join(folder_path, filename)
+        dst = os.path.join(folder_path, new_name)
+        os.rename(src, dst)
+        print(f"Renamed: {filename} -> {new_name}")
+
+# Usage:
+# bulk_rename("/path/to/your/folder", "new")
+</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Snippet 2: Web Scraper (Basic) -->
+  <div class="snippet-card">
+    <div class="snippet-header">
+      <h2>2. Basic Web Scraper</h2>
+    </div>
+    <div class="snippet-body">
+      <p>Fetch a webpage and extract all the headers (h1, h2, h3). Requires <code>pip install requests beautifulsoup4</code>.</p>
+      <div class="code-wrapper">
+        <button class="copy-btn" onclick="copySnippet(this)">Copy</button>
+        <pre><code>import requests
+from bs4 import BeautifulSoup
+
+def scrape_headers(url):
+    try:
+        response = requests.get(url, timeout=10)
+        soup = BeautifulSoup(response.text, 'html.parser')
+        
+        # Find all header tags
+        headers = soup.find_all(['h1', 'h2', 'h3'])
+        
+        print(f"--- Headers from {url} ---")
+        for tag in headers:
+            print(f"{tag.name.upper()}: {tag.text.strip()}")
+            
+    except Exception as e:
+        print(f"Error: {e}")
+
+# Usage:
+# scrape_headers("https://example.com")
+</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Snippet 3: Generate Random Password -->
+  <div class="snippet-card">
+    <div class="snippet-header">
+      <h2>3. Random Password Generator</h2>
+    </div>
+    <div class="snippet-body">
+      <p>Generate a cryptographically secure password using Python's <code>secrets</code> module (safer than <code>random</code>).</p>
+      <div class="code-wrapper">
+        <button class="copy-btn" onclick="copySnippet(this)">Copy</button>
+        <pre><code>import secrets
+import string
+
+def generate_password(length=16):
+    # Define character set
+    alphabet = string.ascii_letters + string.digits + string.punctuation
+    
+    # Generate secure password
+    password = ''.join(secrets.choice(alphabet) for _ in range(length))
+    return password
+
+# Usage:
+# print(generate_password(20))
+</code></pre>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function copySnippet(btn) {
+    const code = btn.nextElementSibling.querySelector('code').innerText;
+    navigator.clipboard.writeText(code).then(() => {
+      const originalText = btn.innerText;
+      btn.innerText = 'Copied!';
+      btn.classList.add('copied');
+      
+      setTimeout(() => {
+        btn.innerText = originalText;
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+</script>
+
+</body>
+</html>
