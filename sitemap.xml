@@ -36,3 +36,8 @@
     <priority>0.3</priority>
   </url>
 </urlset>
+  <url>
+    <loc>https://hub.sevengigs.online/snippets.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.7</priority>
+  </url>
